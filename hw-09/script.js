@@ -203,4 +203,4 @@ const generated = generatePassword(12, {
 });
 
 console.log('Generated password:', generated);
-console.log('qwe', qwe);
+console.log('Password check:', passwordStrength(generated));
