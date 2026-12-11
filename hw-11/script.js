@@ -192,3 +192,60 @@ function searchByTitle(movies, query) {
     movie.title.toLowerCase().includes(query.toLowerCase()),
   );
 }
+
+//рекомендація випадкового фільму
+function recommend(movies, genre, minRating) {
+  const candidates = movies.filter(
+    (movie) => movie.genre === genre && movie.rating > minRating,
+  );
+
+  if (candidates.length === 0) {
+    return 'Нічого не знайдено';
+  }
+
+  const randomIndex = Math.floor(Math.random() * candidates.length);
+
+  return candidates[randomIndex];
+}
+
+//бонус
+function top3DramasOf2010s(movies) {
+  return movies
+    .filter(
+      (movie) =>
+        movie.genre === 'драма' && movie.year >= 2010 && movie.year <= 2019,
+    )
+    .sort((a, b) => b.boxOffice - a.boxOffice)
+    .slice(0, 3)
+    .map((movie) => movie.title);
+}
+
+//перевірка функцій
+console.log('1. Top rated:');
+console.log(topRated(movies, 5));
+
+console.log('2. Released after 2018:');
+console.log(releasedAfter(movies, 2018));
+
+console.log('3. Box office by genre:');
+console.log(boxOfficeByGenre(movies));
+
+console.log('4. Director rating:');
+console.log(directorRating(movies, 'Крістофер Нолан'));
+console.log(directorRating(movies, 'Джеймс Кемерон'));
+console.log(directorRating(movies, 'Стівен Спілберг'));
+
+console.log('5. Best year:');
+console.log(bestYear(movies));
+
+console.log('6. Search by title:');
+console.log(searchByTitle(movies, 'ар'));
+console.log(searchByTitle(movies, 'МАВ'));
+console.log(searchByTitle(movies, 'хоббіт'));
+
+console.log('7. Recommendation:');
+console.log(recommend(movies, 'драма', 8.4));
+console.log(recommend(movies, 'анімація', 9));
+
+console.log('Bonus. Top 3 dramas of 2010s:');
+console.log(top3DramasOf2010s(movies));
