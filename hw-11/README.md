@@ -1,4 +1,4 @@
-#hw-11
+# hw-11
 
 Implemented 7 functions using JavaScript array methods (map, filter, reduce, sort, slice) to analyze movies, ratings, box office, directors, and recommendations. Also added a bonus function to find the top 3 highest-grossing dramas of the 2010s.
 
