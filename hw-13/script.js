@@ -1,60 +1,47 @@
 const form = document.querySelector('#registration-form');
 const successMessage = document.querySelector('#success-message');
 const subscribersList = document.querySelector('#subscribers-list');
-
 const passwordInput = document.querySelector('#password');
 const confirmPasswordInput = document.querySelector('#confirmPassword');
 const strengthBar = document.querySelector('#strength-bar');
 const strengthLabel = document.querySelector('#strength-label');
 
 const STORAGE_KEY = 'cooklySubscribers';
-const validatedFields = [
-  'name',
-  'email',
-  'password',
-  'confirmPassword',
-  'age',
-  'terms',
-];
-
 let successTimeout;
 
 function getSubscribers() {
   try {
-    const subscribers = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(subscribers) ? subscribers : [];
+    const savedSubscribers = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(savedSubscribers) ? savedSubscribers : [];
   } catch {
     return [];
   }
 }
 
 function validateField(fieldName) {
-  const field = form.elements[fieldName];
-
-  if (fieldName === 'terms') {
-    return field.checked ? '' : 'Необхідно погодитись з умовами';
-  }
-
-  const value = field.value.trim();
+  const value =
+    form.elements[fieldName].type === 'checkbox'
+      ? form.elements[fieldName].checked
+      : form.elements[fieldName].value.trim();
 
   switch (fieldName) {
     case 'name':
       return value.length >= 2 ? '' : "Ім'я має містити мінімум 2 символи";
 
     case 'email': {
-      const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       return emailPattern.test(value) ? '' : 'Введіть коректний email';
     }
 
     case 'password': {
-      const hasNumber = /\\d/.test(value);
+      const hasNumber = /\d/.test(value);
       return value.length >= 8 && hasNumber
         ? ''
         : 'Пароль: мінімум 8 символів та 1 цифра';
     }
 
     case 'confirmPassword':
-      return value !== '' && value === passwordInput.value
+      return value === passwordInput.value && value !== ''
         ? ''
         : 'Паролі не збігаються';
 
@@ -64,6 +51,9 @@ function validateField(fieldName) {
         ? ''
         : 'Вік має бути від 16 до 100';
     }
+
+    case 'terms':
+      return value ? '' : 'Необхідно погодитись з умовами';
 
     default:
       return '';
@@ -89,21 +79,26 @@ function setFieldState(fieldName, errorMessage) {
 function checkField(fieldName) {
   const errorMessage = validateField(fieldName);
   setFieldState(fieldName, errorMessage);
-  return errorMessage === '';
+  return !errorMessage;
 }
+
+const validatedFields = [
+  'name',
+  'email',
+  'password',
+  'confirmPassword',
+  'age',
+  'terms',
+];
 
 validatedFields.forEach((fieldName) => {
   const field = form.elements[fieldName];
+  const eventName = field.type === 'checkbox' ? 'change' : 'input';
 
-  field.addEventListener('blur', () => {
-    checkField(fieldName);
-  });
+  field.addEventListener('blur', () => checkField(fieldName));
 
-  const inputEvent = field.type === 'checkbox' ? 'change' : 'input';
-
-  field.addEventListener(inputEvent, () => {
+  field.addEventListener(eventName, () => {
     const group = field.closest('.form-group');
-
     if (group.classList.contains('error')) {
       checkField(fieldName);
     }
@@ -112,9 +107,7 @@ validatedFields.forEach((fieldName) => {
 
 passwordInput.addEventListener('input', () => {
   updatePasswordStrength();
-
   const confirmGroup = confirmPasswordInput.closest('.form-group');
-
   if (
     confirmGroup.classList.contains('error') ||
     confirmGroup.classList.contains('success')
@@ -125,16 +118,16 @@ passwordInput.addEventListener('input', () => {
 
 function updatePasswordStrength() {
   const password = passwordInput.value;
-  const hasNumber = /\\d/.test(password);
+  const hasNumber = /\d/.test(password);
   const hasSpecial = /[^A-Za-z0-9]/.test(password);
   const hasUppercase = /[A-Z]/.test(password);
 
   strengthBar.className = 'strength-bar';
 
-  if (password.length < 8) {
+  if (password.length < 8 || !hasNumber) {
     strengthBar.classList.add('weak');
     strengthLabel.textContent = 'Слабкий';
-  } else if (hasNumber && hasSpecial && hasUppercase) {
+  } else if (hasSpecial && hasUppercase) {
     strengthBar.classList.add('strong');
     strengthLabel.textContent = 'Сильний';
   } else {
@@ -181,7 +174,6 @@ function resetVisualStates() {
     const field = form.elements[fieldName];
     const group = field.closest('.form-group');
     const errorElement = document.querySelector(`#${fieldName}-error`);
-
     group.classList.remove('error', 'success');
     errorElement.textContent = '';
   });
@@ -203,7 +195,7 @@ form.addEventListener('submit', (event) => {
 
   if (!isFormValid) return;
 
-  const newSubscriber = {
+  const subscriber = {
     name: form.elements.name.value.trim(),
     email: form.elements.email.value.trim(),
     age: Number(form.elements.age.value),
@@ -211,7 +203,7 @@ form.addEventListener('submit', (event) => {
   };
 
   const subscribers = getSubscribers();
-  subscribers.push(newSubscriber);
+  subscribers.push(subscriber);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(subscribers));
 
   renderSubscribers();
