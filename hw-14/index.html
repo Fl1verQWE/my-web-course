@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cookly — твоя особиста колекція рецептів."
+    />
+    <title>Cookly — Моя колекція рецептів</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#" aria-label="Cookly — на головну"
+        >cookly<span>.</span></a
+      >
+      <p class="header-note">Твоя колекція смачних ідей</p>
+    </header>
+
+    <main class="app">
+      <section class="intro">
+        <span class="eyebrow">МОЯ КУЛІНАРНА КОЛЕКЦІЯ</span>
+        <h1>Зберігай рецепти.<br /><span>Готуй із задоволенням.</span></h1>
+        <p>
+          Додавай страви, відмічай ті, які вже спробував, і збирай власну
+          кулінарну книгу.
+        </p>
+      </section>
+
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Додати рецепт</h2>
+        <form class="add-form" id="recipe-form">
+          <label class="sr-only" for="recipe-input">Назва рецепта</label>
+          <input
+            id="recipe-input"
+            name="recipe"
+            type="text"
+            placeholder="Назва рецепта, наприклад паста з томатами"
+            autocomplete="off"
+            maxlength="100"
+          />
+          <label class="sr-only" for="recipe-ingredients">Інгредієнти</label>
+          <textarea
+            id="recipe-ingredients"
+            name="ingredients"
+            placeholder="Що потрібно? Наприклад: паста, томати, сир, базилік"
+          ></textarea>
+          <label class="sr-only" for="recipe-notes">Замітки</label>
+          <textarea
+            id="recipe-notes"
+            name="notes"
+            placeholder="Замітки"
+          ></textarea>
+          <label class="sr-only" for="recipe-tag">Категорія рецепта</label>
+          <select id="recipe-tag" name="tag">
+            <option value="Основне">Основне</option>
+            <option value="Сніданок">Сніданок</option>
+            <option value="Десерт">Десерт</option>
+            <option value="Салат">Салат</option>
+            <option value="Напій">Напій</option>
+          </select>
+          <button class="primary-button" type="submit">
+            Додати <span aria-hidden="true">＋</span>
+          </button>
+        </form>
+        <p class="form-hint" id="form-hint" aria-live="polite"></p>
+      </section>
+
+      <section class="collection" aria-label="Колекція рецептів">
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Фільтр за статусом">
+            <button
+              class="filter-button active"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              Усі
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="active"
+              aria-pressed="false"
+            >
+              Ще не готував
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="completed"
+              aria-pressed="false"
+            >
+              Вже готував
+            </button>
+          </div>
+          <label class="tag-filter-wrap">
+            <span class="sr-only">Фільтр за категорією</span>
+            <select id="tag-filter" class="tag-filter">
+              <option value="all">Усі категорії</option>
+              <option value="Основне">Основне</option>
+              <option value="Сніданок">Сніданок</option>
+              <option value="Десерт">Десерт</option>
+              <option value="Салат">Салат</option>
+              <option value="Напій">Напій</option>
+            </select>
+          </label>
+        </div>
+
+        <ul
+          class="recipe-list"
+          id="recipe-list"
+          aria-label="Список рецептів"
+        ></ul>
+
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">🍽️</span>
+          <p>Тут поки порожньо — додай свій перший рецепт!</p>
+        </div>
+
+        <footer class="list-footer">
+          <p id="counter">Залишилось: 0 рецептів</p>
+          <button
+            class="clear-button"
+            id="clear-completed"
+            type="button"
+            hidden
+          >
+            Очистити приготовлені
+          </button>
+        </footer>
+      </section>
+      <p class="storage-note">
+        <span aria-hidden="true">✓</span> Твоя колекція автоматично зберігається
+        на цьому пристрої.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      © 2026 Cookly. Готуй, пробуй, насолоджуйся.
+    </footer>
+  </body>
+</html>
